@@ -1,0 +1,87 @@
+# Core Web Framework
+flask==3.0.0
+flask-socketio==5.3.4
+flask-cors==4.0.0
+flask-jwt-extended==4.6.0
+flask-login==0.6.3
+werkzeug==3.0.1
+gunicorn==21.2.0
+gevent>=24.2  # async worker for gunicorn, Python 3.11+ compatible
+
+# Databases
+sqlalchemy==2.0.25
+alembic==1.13.1
+psycopg2-binary==2.9.9  # PostgreSQL
+redis==5.0.1
+
+# Async Task Queue
+celery==5.3.4
+flower==2.0.1  # Celery monitoring
+
+# AI & ML
+groq==0.4.0
+openai==1.10.0  # fallback option
+
+# Search & Data Extraction
+ddgs>=5.0.0
+newsapi-python==0.2.7
+praw==7.7.1  # Reddit API
+# trustpilot-py not on PyPI - using site:search via DuckDuckGo in enhanced_search.py
+
+# HTTP & Networking
+httpx==0.25.1
+aiohttp==3.9.1  # async HTTP
+beautifulsoup4==4.12.2  # web scraping
+selenium==4.16.0  # dynamic sites
+
+# PDF & Document Generation
+weasyprint==60.1
+reportlab==4.0.7
+python-docx==1.1.0  # Word docs
+markdown==3.5.1
+
+# Email & Notifications
+smtplib-emails==0.1.2
+sendgrid==6.11.0
+
+# Monitoring & Observability
+sentry-sdk[flask]==1.40.0
+prometheus-client==0.18.0
+opentelemetry-api==1.21.0
+opentelemetry-sdk==1.21.0
+
+# Payments & Billing
+stripe==7.8.0
+
+# Utilities
+python-dotenv==1.0.0
+pydantic==2.5.0
+pydantic-settings==2.1.0
+email-validator==2.1.0
+python-slugify==8.0.1
+faker==21.0.0  # test data
+uuid6==2023.5.2  # proper UUID v6
+
+# Testing
+pytest==7.4.4
+pytest-cov==4.1.0
+pytest-mock==3.12.0
+factory-boy==3.3.0
+freezegun==1.4.0
+
+# API Documentation
+flasgger==0.9.7.1
+apispec==6.3.0
+pyyaml==6.0.1
+
+# Production
+geoip2==4.7.0  # IP geolocation
+user-agents==2.2.0  # parse user agent strings
+
+# Development & Debugging
+pre-commit==3.5.0
+ipython==8.18.1
+ipdb==0.13.13
+
+# Optional: Performance monitoring
+pyinstrument==4.6.1

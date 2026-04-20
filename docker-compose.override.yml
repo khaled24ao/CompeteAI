@@ -1,0 +1,48 @@
+# Docker networking
+networks:
+  default:
+    name: competeai-network
+
+# Application secrets
+secrets:
+  stripe_key:
+    file: ./secrets/stripe.key
+  jwt_secret:
+    file: ./secrets/jwt.key
+
+# Volumes for persistent data
+volumes:
+  postgres_data:
+    driver: local
+    driver_opts:
+      type: none
+      o: bind
+      device: /var/lib/competeai/postgres
+  redis_data:
+    driver: local
+    driver_opts:
+      type: none
+      o: bind
+      device: /var/lib/competeai/redis
+  media_files:
+    driver: local
+    driver_opts:
+      type: none
+      o: bind
+      device: /var/lib/competeai/media
+
+# Resource constraints (for production)
+x-resources: &default-resources
+  deploy:
+    resources:
+      limits:
+        cpus: '1.0'
+        memory: 1G
+      reservations:
+        cpus: '0.5'
+        memory: 512M
+
+x-labels: &default-labels
+  org.opencontainers.image.created: "{{.CreatedAt}}"
+  org.opencontainers.image.authors: "CompeteAI Team"
+  org.opencontainers.image.vendor: "CompeteAI Inc."

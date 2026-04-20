@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CompeteAI | Strategic Portfolio Suite</title>
+    <meta name="description" content="Enterprise-grade AI competitive analysis.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/socket.io/4.0.1/socket.io.js"></script>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-content">
+            <div class="nav-brand">
+                <span class="logo">COMPETE.AI</span>
+                <span class="tagline">Tier 1 Strategic Intelligence</span>
+            </div>
+            <div class="nav-actions" style="display:flex; gap:1.5rem; align-items:center;">
+                <button id="demo-mode-btn" class="glass" style="padding: 0.5rem 1rem; color: var(--accent); font-weight: 700; cursor: pointer;">Demo Mode</button>
+                <div id="nav-status" class="nav-status">
+                    <span class="status-dot"></span>
+                    <span class="status-text">Health Check...</span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <!-- Input Section -->
+        <section id="input-section" class="input-section">
+            <div class="section-header">
+                <h1>Market Intelligence Engine</h1>
+                <p class="subtitle">Extract strategic advantages from web-scale data using Enterprise AI.</p>
+            </div>
+            
+            <div class="analysis-form glass">
+                <div class="form-group">
+                    <label>Target Company</label>
+                    <input type="text" id="company-input" placeholder="e.g. Acme Corp" maxlength="100">
+                    <span class="char-count"><span id="company-char-count">0</span>/100</span>
+                </div>
+                
+                <div class="form-group">
+                    <label>Industry Vertical (Optional)</label>
+                    <input type="text" id="industry-input" placeholder="e.g. Fintech, SaaS">
+                </div>
+
+                <div class="form-group">
+                    <label>Key Competitors</label>
+                    <div id="competitors-list" class="competitors-list"></div>
+                    <button id="add-competitor-btn" class="btn-add-competitor">
+                        <span class="icon">+</span> Add Competitor
+                    </button>
+                </div>
+
+                <button id="analyze-btn" class="btn-analyze">Generate Executive Report</button>
+            </div>
+        </section>
+
+        <!-- Loading Section -->
+        <section id="loading-section" class="loading-section" hidden>
+            <div class="loading-content">
+                <div class="section-header">
+                    <h2>Analyzing Market Positioning</h2>
+                    <p class="subtitle">Our orchestrator is gathering multi-source intelligence...</p>
+                </div>
+                
+                <div class="loading-steps">
+                    <div id="step-1" class="step glass">
+                        <div class="step-indicator">1</div>
+                        <div class="step-text">Orchestrating Web Research</div>
+                    </div>
+                    <div id="step-2" class="step glass">
+                        <div class="step-indicator">2</div>
+                        <div class="step-text">Neural Synthesis & Processing</div>
+                    </div>
+                    <div id="step-3" class="step glass">
+                        <div class="step-indicator">3</div>
+                        <div class="step-text">Strategic Analysis (AI Reasoning)</div>
+                    </div>
+                    <div id="step-4" class="step glass">
+                        <div class="step-indicator">4</div>
+                        <div class="step-text">Finalizing Executive Audit</div>
+                    </div>
+                </div>
+
+                <div class="progress-bar">
+                    <div id="progress-fill" class="progress-fill"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Error Section -->
+        <section id="error-section" class="error-section" hidden>
+            <div class="error-content">
+                <div class="error-icon">!</div>
+                <h2>Strategic Error Detected</h2>
+                <p id="error-message">Connection with AI orchestrator was interrupted.</p>
+                <button id="retry-btn" class="btn-secondary">Re-establish Connection</button>
+            </div>
+        </section>
+
+        <!-- Results Section -->
+        <section id="results-section" class="results-section" hidden>
+            <div class="results-header">
+                <div class="header-left">
+                    <h1 class="company-name">Portfolio Report</h1>
+                    <p id="results-subtitle" class="subtitle"></p>
+                </div>
+                <div class="header-actions">
+                    <button id="export-btn" class="btn-export">Export to PDF</button>
+                    <button id="new-analysis-btn" class="btn-secondary">New Audit</button>
+                </div>
+            </div>
+
+            <div class="card glass">
+                <div class="card-header">
+                    <h2>Executive Summary</h2>
+                    <span class="badge badge-primary">Primary Analysis</span>
+                </div>
+                <div class="summary-section">
+                    <p class="summary-text"></p>
+                </div>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-top: 2rem;">
+                    <div>
+                        <h4 style="color: var(--success); margin-bottom: 1rem;">Core Strengths</h4>
+                        <ul id="company-strengths" class="swift-list"></ul>
+                    </div>
+                    <div>
+                        <h4 style="color: var(--danger); margin-bottom: 1rem;">Key Vulnerabilities</h4>
+                        <ul id="company-weaknesses" class="swift-list"></ul>
+                    </div>
+                </div>
+            </div>
+
+            <h2 style="margin: 3rem 0 1.5rem;">Competitive Landscape</h2>
+            <div id="competitors-grid" class="competitors-grid"></div>
+
+            <h2 style="margin: 3rem 0 1.5rem;">SWOT Strategic Matrix</h2>
+            <div class="swot-matrix">
+                <div class="swot-card glass strengths">
+                    <div class="swot-header">
+                        <h3>Strengths</h3>
+                        <span class="icon">S</span>
+                    </div>
+                    <ul id="swot-strengths" class="swot-list"></ul>
+                </div>
+                <div class="swot-card glass weaknesses">
+                    <div class="swot-header">
+                        <h3>Weaknesses</h3>
+                        <span class="icon">W</span>
+                    </div>
+                    <ul id="swot-weaknesses" class="swot-list"></ul>
+                </div>
+                <div class="swot-card glass opportunities">
+                    <div class="swot-header">
+                        <h3>Opportunities</h3>
+                        <span class="icon">O</span>
+                    </div>
+                    <ul id="swot-opportunities" class="swot-list"></ul>
+                </div>
+                <div class="swot-card glass threats">
+                    <div class="swot-header">
+                        <h3>Threats</h3>
+                        <span class="icon">T</span>
+                    </div>
+                    <ul id="swot-threats" class="swot-list"></ul>
+                </div>
+            </div>
+
+            <div class="card glass">
+                <div class="card-header">
+                    <h2>Recommended Strategy</h2>
+                    <span class="icon">🚀</span>
+                </div>
+                <div class="strategy-text"></div>
+            </div>
+
+            <h2 style="margin: 3rem 0 1.5rem;">Market Expansion Nodes</h2>
+            <div id="market-opportunities" class="opportunities-list"></div>
+
+            <h2 style="margin: 3rem 0 1.5rem;">Operational Quick Wins</h2>
+            <div id="quickwins-checklist" class="quickwins-checklist"></div>
+
+            <footer class="results-footer">
+                <p id="report-timestamp" class="timestamp"></p>
+                <p class="disclaimer">Generated for Professional Job Portfolio. Powered by CompeteAI Strategic Engine.</p>
+            </footer>
+        </section>
+    </main>
+
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
